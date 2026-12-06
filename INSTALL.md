@@ -16,11 +16,14 @@ New-Item -ItemType Directory -Force $dir | Out-Null
 Move-Item -Force $tmp $exe
 Unblock-File $exe
 New-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'T3 Status' -Value "`"$exe`"" -PropertyType String -Force | Out-Null
+$lnk = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\T3 Status.lnk'
+$sc = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk); $sc.TargetPath = $exe; $sc.WorkingDirectory = $dir; $sc.Save()
 Start-Process $exe
 ```
 
 Check the download is a real program (more than 1 MB) before replacing the old one. The widget appears as a
-small floating bar and a tray icon. Settings and layout (`%USERPROFILE%\.t3-status-widget`) are kept on update.
+small floating bar and a tray icon, and "T3 Status" is in the Start menu. Settings and layout
+(`%USERPROFILE%\.t3-status-widget`) are kept on update.
 
 ## 2. Teach the user's Claude agents to report progress
 
